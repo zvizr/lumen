@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen - Preview any site across devices</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="top-bar-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2"/>
+                        <path d="M12 2a10 10 0 0 1 0 20" fill="white"/>
+                    </svg>
+                </div>
+                Lumen
+            </a>
+
+            <form class="url-form" id="urlForm">
+                <div class="url-input-wrapper">
+                    <svg class="url-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    <input type="text" class="url-input" id="urlInput" placeholder="Enter URL or file path and press Enter" autocomplete="off">
+                </div>
+                <input type="file" id="folderInput" webkitdirectory style="display: none;">
+                <button type="button" class="btn btn-secondary btn-icon-lg" onclick="document.getElementById('folderInput').click()" title="Open project folder">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="controls">
+                <button class="btn btn-secondary btn-toggle active" id="labelsToggle" onclick="toggleLabels()" title="Toggle labels">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span>Labels</span>
+                </button>
+                <button class="btn btn-secondary btn-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <span>Light</span>
+                </button>
+                <div class="zoom-control">
+                    <button class="zoom-btn" onclick="adjustZoom(-0.1)" title="Zoom out">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </button>
+                    <span class="zoom-label" id="zoomLabel">100%</span>
+                    <button class="zoom-btn" onclick="adjustZoom(0.1)" title="Zoom in">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </button>
+                </div>
+                <button class="btn btn-secondary btn-icon" onclick="refreshAll()" title="Refresh all">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                </button>
+                <button class="btn btn-secondary btn-icon" onclick="openFullSize()" title="Open full size">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main" id="main">
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <div class="empty-state-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 2a10 10 0 0 1 0 20" fill="currentColor"/>
+                </svg>
+            </div>
+            <h2>Preview your site</h2>
+            <p>Enter a URL, drop a project folder, or select files to preview across devices.</p>
+
+            <p class="recent-label" id="recentLabel" style="display: none;">Recent URLs</p>
+            <div class="recent-urls" id="recentUrls" style="display: none;">
+                <div class="recent-list" id="recentList"></div>
+            </div>
+        </div>
+
+        <!-- Devices Container -->
+        <div id="devicesContainer" style="display: none;">
+            <!-- Desktop -->
+            <section class="category">
+                <div class="category-header">
+                    <span class="category-title">Desktop</span>
+                    <div class="category-line"></div>
+                </div>
+                <div class="devices" id="desktopDevices"></div>
+            </section>
+
+            <!-- Tablet -->
+            <section class="category">
+                <div class="category-header">
+                    <span class="category-title">Tablet</span>
+                    <div class="category-line"></div>
+                </div>
+                <div class="devices" id="tabletDevices"></div>
+            </section>
+
+            <!-- Mobile -->
+            <section class="category">
+                <div class="category-header">
+                    <span class="category-title">Mobile</span>
+                    <div class="category-line"></div>
+                </div>
+                <div class="devices" id="mobileDevices"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Lumen — Preview websites across devices instantly</p>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Theme Suggestion -->
+    <div class="theme-suggestion" id="themeSuggestion">
+        <svg class="theme-suggestion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <div class="theme-suggestion-content">
+            <span class="theme-suggestion-text">Dark content detected. <span class="theme-suggestion-action" onclick="toggleTheme(); hideThemeSuggestion();">Switch to light mode</span> for better contrast.</span>
+        </div>
+        <button class="theme-suggestion-close" onclick="hideThemeSuggestion()" title="Dismiss">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Expanded View -->
+    <div class="expanded-overlay" id="expandedOverlay">
+        <button class="expanded-close" onclick="closeExpanded()" title="Close (Esc)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="expanded-device-wrapper">
+            <div class="expanded-frame" id="expandedFrame"></div>
+            <div class="expanded-frame-controls">
+                <span class="expanded-frame-info">
+                    <span id="expandedDeviceName">Device</span> · <span id="expandedDeviceSize">0 x 0</span>
+                </span>
+                <div class="zoom-control">
+                    <button class="zoom-btn" onclick="adjustExpandedZoom(-0.1)" title="Zoom out">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </button>
+                    <input type="text" class="zoom-input" id="expandedZoomInput" value="75%" onchange="setExpandedZoom(this.value)" onkeydown="if(event.key==='Enter')this.blur()">
+                    <button class="zoom-btn" onclick="adjustExpandedZoom(0.1)" title="Zoom in">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drop Zone -->
+    <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-content">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <h3>Drop file or folder here</h3>
+            <p>HTML file or project folder with CSS/JS</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

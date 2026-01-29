@@ -1,0 +1,850 @@
+/* ==========================================================================
+   Lumen - CSS Styles
+   ========================================================================== */
+
+/* ==========================================================================
+   Variables & Theme
+   ========================================================================== */
+
+:root {
+    --background: #09090b;
+    --background-elevated: #121218;
+    --background-hover: #18181f;
+    --foreground: #fafafa;
+    --foreground-secondary: #a1a1aa;
+    --foreground-muted: #62626b;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.12);
+    --primary: #3b82f6;
+    --primary-muted: rgba(59, 130, 246, 0.15);
+    --warning: #f59e0b;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --device-frame-bg: #000;
+    --device-frame-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    --device-frame-shadow-hover: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.1);
+}
+
+body.light-mode {
+    --background: #f5f5f7;
+    --background-elevated: #ffffff;
+    --background-hover: #e5e5ea;
+    --foreground: #1d1d1f;
+    --foreground-secondary: #6e6e73;
+    --foreground-muted: #86868b;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.12);
+    --primary-muted: rgba(59, 130, 246, 0.12);
+    --device-frame-bg: #e5e5ea;
+    --device-frame-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    --device-frame-shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Top Bar
+   ========================================================================== */
+
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+}
+
+.top-bar-content {
+    max-width: 1800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--foreground);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   URL Input
+   ========================================================================== */
+
+.url-form {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    max-width: 700px;
+}
+
+.url-input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.url-input {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    background: var(--background-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--foreground);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.url-input::placeholder {
+    color: var(--foreground-muted);
+}
+
+.url-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-muted);
+}
+
+.url-input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--foreground-muted);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    border: none;
+    white-space: nowrap;
+}
+
+.btn-secondary {
+    background: var(--background-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--foreground);
+}
+
+.btn-secondary:hover {
+    background: var(--background-hover);
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--radius);
+}
+
+.btn-icon-lg {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: var(--radius);
+}
+
+.btn-toggle {
+    gap: 6px;
+    padding: 8px 14px;
+}
+
+.btn-toggle.active {
+    background: var(--primary-muted);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   Controls
+   ========================================================================== */
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zoom-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--background-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.zoom-label {
+    font-size: 13px;
+    color: var(--foreground-secondary);
+    min-width: 45px;
+    text-align: center;
+}
+
+.zoom-input {
+    width: 50px;
+    padding: 4px 6px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--foreground);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    text-align: center;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.zoom-input:hover {
+    border-color: var(--border);
+}
+
+.zoom-input:focus {
+    background: var(--background);
+    border-color: var(--primary);
+}
+
+.zoom-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--foreground-secondary);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.zoom-btn:hover {
+    background: var(--background-hover);
+    color: var(--foreground);
+}
+
+/* ==========================================================================
+   Main Content
+   ========================================================================== */
+
+.main {
+    padding: 32px 24px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   Drag and Drop
+   ========================================================================== */
+
+.drop-zone {
+    position: fixed;
+    inset: 0;
+    background: rgba(59, 130, 246, 0.1);
+    border: 3px dashed var(--primary);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.drop-zone.active {
+    display: flex;
+}
+
+.drop-zone-content {
+    background: var(--background-elevated);
+    padding: 48px 64px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.drop-zone-content svg {
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.drop-zone-content h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.drop-zone-content p {
+    color: var(--foreground-secondary);
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   Empty State
+   ========================================================================== */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 24px;
+    text-align: center;
+}
+
+.empty-state-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--background-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--foreground-muted);
+    margin-bottom: 24px;
+}
+
+.empty-state h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--foreground-secondary);
+    font-size: 15px;
+    max-width: 400px;
+}
+
+/* ==========================================================================
+   Device Categories
+   ========================================================================== */
+
+.category {
+    margin-bottom: 48px;
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.category-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--foreground-secondary);
+}
+
+.category-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* ==========================================================================
+   Devices Grid
+   ========================================================================== */
+
+.devices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.device {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.device-frame {
+    background: var(--device-frame-bg);
+    border-radius: 16px;
+    padding: 8px;
+    box-shadow: var(--device-frame-shadow);
+    transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.device-frame:hover {
+    box-shadow: var(--device-frame-shadow-hover);
+}
+
+.device-screen {
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--background);
+    position: relative;
+}
+
+.device-screen iframe {
+    display: block;
+    border: none;
+    background: var(--background);
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+}
+
+.device-expand-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.device-frame:hover .device-expand-btn {
+    opacity: 1;
+}
+
+.device-expand-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.device-label {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.device-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--foreground);
+}
+
+.device-size {
+    font-size: 12px;
+    color: var(--foreground-muted);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   Hide Labels Mode
+   ========================================================================== */
+
+body.hide-labels .device-label {
+    display: none;
+}
+
+body.hide-labels .category-header {
+    display: none;
+}
+
+body.hide-labels .device {
+    margin-bottom: 0;
+}
+
+body.hide-labels .category {
+    margin-bottom: 32px;
+}
+
+/* ==========================================================================
+   Loading State
+   ========================================================================== */
+
+.device-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background);
+    z-index: 1;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Blocked/Error State
+   ========================================================================== */
+
+.device-blocked {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.device-blocked.visible {
+    display: flex;
+}
+
+.device-blocked-icon {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--warning);
+}
+
+.device-blocked-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+.device-blocked span {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+}
+
+/* Hide text on very small screens, show only icon */
+@media (max-width: 600px) {
+    .device-blocked span {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Recent URLs
+   ========================================================================== */
+
+.recent-urls {
+    width: 100%;
+    max-width: 100%;
+    align-self: stretch;
+}
+
+.recent-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--foreground-muted);
+    padding: 32px 0 12px 0;
+}
+
+.recent-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.recent-item {
+    padding: 6px 12px;
+    background: var(--background-elevated);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--foreground-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-item:hover {
+    border-color: var(--primary);
+    color: var(--foreground);
+}
+
+.recent-item:first-child {
+    mask-image: linear-gradient(to right, transparent 0%, black 50%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 50%);
+}
+
+.recent-item:last-child {
+    mask-image: linear-gradient(to left, transparent 0%, black 50%);
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, black 50%);
+}
+
+/* ==========================================================================
+   Theme Suggestion
+   ========================================================================== */
+
+.theme-suggestion {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    max-width: 320px;
+    padding: 14px 18px;
+    background: var(--background-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-size: 13px;
+    color: var(--foreground-secondary);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    transform: translateY(120px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 999;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.theme-suggestion.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.theme-suggestion-icon {
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+.theme-suggestion-content {
+    flex: 1;
+}
+
+.theme-suggestion-text {
+    line-height: 1.5;
+}
+
+.theme-suggestion-action {
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.theme-suggestion-action:hover {
+    text-decoration: underline;
+}
+
+.theme-suggestion-close {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--foreground-muted);
+    cursor: pointer;
+    border-radius: 4px;
+    margin: -4px -4px -4px 0;
+}
+
+.theme-suggestion-close:hover {
+    color: var(--foreground);
+}
+
+/* ==========================================================================
+   Toast
+   ========================================================================== */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 14px 20px;
+    background: var(--background-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--foreground);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.visible {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Expanded View Modal
+   ========================================================================== */
+
+.expanded-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.expanded-overlay.visible {
+    display: flex;
+}
+
+.expanded-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-elevated);
+    border: 1px solid var(--border);
+    color: var(--foreground-secondary);
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all 0.15s ease;
+    z-index: 10;
+}
+
+.expanded-close:hover {
+    background: var(--background-hover);
+    color: var(--foreground);
+    border-color: var(--border-strong);
+}
+
+.expanded-device-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.expanded-frame {
+    background: var(--background);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+}
+
+.expanded-frame iframe {
+    display: block;
+    border: none;
+}
+
+.expanded-frame-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: var(--background-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.expanded-frame-info {
+    font-size: 13px;
+    color: var(--foreground-secondary);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+    padding: 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+}
+
+.footer p {
+    font-size: 13px;
+    color: var(--foreground-muted);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .top-bar-content {
+        flex-wrap: wrap;
+    }
+
+    .url-form {
+        order: 3;
+        width: 100%;
+        max-width: none;
+    }
+
+    .controls {
+        margin-left: auto;
+    }
+}

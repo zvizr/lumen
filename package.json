@@ -1,0 +1,41 @@
+{
+  "name": "lumen-preview",
+  "version": "1.0.0",
+  "description": "Preview websites across multiple devices and screen sizes instantly",
+  "keywords": [
+    "responsive",
+    "preview",
+    "device",
+    "mobile",
+    "tablet",
+    "desktop",
+    "testing",
+    "web-development"
+  ],
+  "author": "zvizr",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zvizr/lumen.git"
+  },
+  "homepage": "https://github.com/zvizr/lumen#readme",
+  "bugs": {
+    "url": "https://github.com/zvizr/lumen/issues"
+  },
+  "bin": {
+    "lumen": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "css",
+    "js",
+    "index.html",
+    "favicon.svg"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "start": "node bin/cli.js"
+  }
+}
