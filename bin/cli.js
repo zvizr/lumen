@@ -67,8 +67,12 @@ server.listen(PORT, () => {
 
     // Try to open browser
     const platform = process.platform;
-    const open = platform === 'darwin' ? 'open' :
-                 platform === 'win32' ? 'start' : 'xdg-open';
+    const cmd = platform === 'darwin' ? 'open' :
+                platform === 'win32' ? 'start' : 'xdg-open';
 
-    require('child_process').exec(`${open} ${url}`);
+    require('child_process').exec(`${cmd} ${url}`, (err) => {
+        if (err) {
+            console.log(`  Open ${url} in your browser`);
+        }
+    });
 });
